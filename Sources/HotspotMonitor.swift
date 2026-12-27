@@ -76,7 +76,7 @@ final class HotspotMonitor: NSObject, ObservableObject {
         let d = UserDefaults.standard
         _targetDeviceName = Published(initialValue: d.string(forKey: "targetDeviceName") ?? "")
         _wifiResetShortcutName = Published(initialValue: d.string(forKey: "wifiResetShortcutName") ?? "车机WiFi重置")
-        let m = d.string(forKey: "mode").flatMap { MonitorMode(rawValue: $0) } ?? .audio
+        let m = d.string(forKey: "mode").flatMap { MonitorMode(rawValue: $0) } ?? .ble
         _mode = Published(initialValue: m)
         _boundUUID = Published(initialValue: d.string(forKey: "boundUUID"))
         _boundName = Published(initialValue: d.string(forKey: "boundName") ?? "")

@@ -38,15 +38,9 @@ struct ContentView: View {
                     .onChange(of: monitor.mode) { _ in
                         if monitor.isMonitoring { monitor.stop(); monitor.start() }
                     }
-                    Text("常驻(音频保活)：监测车机蓝牙 HFP/A2DP 连接，连接时重置 Wi-Fi；断开始终不操作。")
+                    Text("省电(BLE唤醒)：先绑定车机，之后车机出现/消失由系统唤醒，几乎不耗电。")
                         .font(.caption).foregroundColor(.secondary)
-                    Text("省电(BLE唤醒)：先绑定车机 BLE，之后车机出现/消失由系统唤醒，几乎不耗电。")
-                        .font(.caption).foregroundColor(.secondary)
-                }
-
-                Section(header: Text("车机蓝牙名称")) {
-                    TextField("例如：Mazda（音频模式匹配用）", text: $monitor.targetDeviceName)
-                    Text("音频模式下只匹配名称包含该字符串的蓝牙设备；留空则任意蓝牙音频设备都会触发。建议填写车机蓝牙名称的一部分。")
+                    Text("常驻(音频保活)：适用所有车机，App 需后台常驻（车载充电时耗电极低）。")
                         .font(.caption).foregroundColor(.secondary)
                 }
 
