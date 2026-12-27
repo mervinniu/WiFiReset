@@ -12,7 +12,7 @@
     <key>CFBundleShortVersionString</key>
     <string>1.0</string>
     <key>CFBundleExecutable</key>
-    <string>CarHotspot</string>
+    <string>WiFiReset</string>
     <key>LSRequiresIPhoneOS</key>
     <true/>
     <!-- 音频保活：让 App 在锁屏/后台也能收到蓝牙路由变化 -->

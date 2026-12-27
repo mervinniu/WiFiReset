@@ -41,10 +41,10 @@ jobs:
       - name: 生成 Xcode 工程
         run: |
           xcodegen generate --spec project.yml
-          ls -la CarHotspot.xcodeproj
+          ls -la WiFiReset.xcodeproj
 
       - name: 确认工程结构
-        run: xcodebuild -list -project CarHotspot.xcodeproj
+        run: xcodebuild -list -project WiFiReset.xcodeproj
 
       - name: 校验 Info.plist 关键项（编译前）
         run: |
@@ -56,8 +56,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project CarHotspot.xcodeproj \
-            -scheme CarHotspot \
+            -project WiFiReset.xcodeproj \
+            -scheme WiFiReset \
             -configuration Release \
             -destination generic/platform=iOS \
             -derivedDataPath build \
@@ -80,18 +80,18 @@ jobs:
       - name: 打包成 IPA
         run: |
           set -e
-          APP=$(find build/Build/Products/Release-iphoneos -name "CarHotspot.app" -maxdepth 1 | head -1)
-          if [ -z "$APP" ]; then echo "未找到 CarHotspot.app，构建可能失败"; exit 1; fi
+          APP=$(find build/Build/Products/Release-iphoneos -name "WiFiReset.app" -maxdepth 1 | head -1)
+          if [ -z "$APP" ]; then echo "未找到 WiFiReset.app，构建可能失败"; exit 1; fi
           /usr/libexec/PlistBuddy -c "Print :NSBluetoothAlwaysUsageDescription" "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :UIBackgroundModes" "$APP/Info.plist"
           rm -rf Payload
           mkdir -p Payload
           cp -r "$APP" Payload/
-          zip -r CarHotspot.ipa Payload
-          ls -la CarHotspot.ipa
+          zip -r WiFiReset.ipa Payload
+          ls -la WiFiReset.ipa
 
       - name: 创建 Release（得到永久直链，手机可一键安装）
-        run: gh release create "ipa-build-${{ github.run_number }}" CarHotspot.ipa --repo "${{ github.repository }}" --title "CarHotspot.ipa (build ${{ github.run_number }})" --notes "云端自动构建 · 未签名 IPA · 请用 TrollStore 安装" --latest
+        run: gh release create "ipa-build-${{ github.run_number }}" WiFiReset.ipa --repo "${{ github.repository }}" --title "WiFiReset.ipa (build ${{ github.run_number }})" --notes "云端自动构建 · 未签名 IPA · 请用 TrollStore 安装" --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -99,5 +99,5 @@ jobs:
         uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: CarHotspot.ipa
-          path: CarHotspot.ipa
+          name: WiFiReset.ipa
+          path: WiFiReset.ipa

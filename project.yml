@@ -1,10 +1,10 @@
-name: CarHotspot
+name: WiFiReset
 options:
   bundleIdPrefix: com.yourname
   deploymentTarget:
     iOS: "16.0"
 targets:
-  CarHotspot:
+  WiFiReset:
     type: application
     platform: iOS
     deploymentTarget: "16.0"
@@ -44,10 +44,10 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ARCHS: arm64
 schemes:
-  CarHotspot:
+  WiFiReset:
     build:
       targets:
-        CarHotspot: all
+        WiFiReset: all
     run:
       config: Release
     archive:
