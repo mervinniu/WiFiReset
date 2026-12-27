@@ -60,7 +60,7 @@ App 内「Wi-Fi 重置快捷指令」保持默认 `车机WiFi重置` 即可。
   - 移除开/关热点两个输入框，改为一个「Wi-Fi 重置快捷指令」输入框；
   - 增加「车机蓝牙名称」输入框，对应 `targetDeviceName`，避免其它蓝牙设备误触发；
   - 界面文字改为 Wi-Fi 重置说明；
-  - App 显示名改为「车机Wi-Fi重置」。
+  - App 显示名改为「WiFiReset」。
 - `project.yml` / `Sources/Info.plist`
   - 显示名更新；
   - 保留蓝牙权限说明、后台音频/蓝牙模式、App 图标键。
@@ -89,3 +89,23 @@ App 内「Wi-Fi 重置快捷指令」保持默认 `车机WiFi重置` 即可。
    - 「检测模式」选「常驻(音频保活)」；或选「省电(BLE唤醒)」并先绑定车机 BLE。
 3. 旧版音频模式没有「车机蓝牙名称」输入框，所以任何蓝牙音频设备连接都可能触发；
    如果只用车机蓝牙，或改用 BLE 绑定车机，则影响较小。新版源码已补上这个输入框。
+
+## 应用名称
+
+- Home Screen 显示名：`WiFiReset`
+- `CFBundleName`：`WiFiReset`
+- `CFBundleDisplayName`：`WiFiReset`
+- 可执行文件仍叫 `CarHotspot`（内部名称，不影响桌面显示）
+
+## 安装后如果“iPhone 存储空间”看不到 App
+
+这不是 IPA 的 Info.plist 问题，而是 TrollStore 默认把应用注册为系统应用；系统注册的 TrollStore 应用通常不会出现在「设置 → 通用 → iPhone 存储空间」。
+
+处理方法：
+
+1. 打开 TrollStore → Apps（应用）列表，找到 `WiFiReset`。
+2. 点击它，选择 **Switch to User / 切换到用户**（有的版本在长按或详情菜单里）。
+3. 如果列表或图标没有立刻刷新：TrollStore → Settings → **Refresh App Registrations / 刷新应用注册**，必要时再点 **Rebuild Icon Cache / 重建图标缓存**。
+4. 回到 设置 → 通用 → iPhone 存储空间，应能看到 `WiFiReset`。
+
+注意：这是 TrollStore 的注册方式决定的，不能只靠改 Info.plist 强制实现；需要在手机上执行一次“切换到用户”。切换后若无法启动，可在 TrollStore 里切回系统注册，或使用持久性助手刷新注册。

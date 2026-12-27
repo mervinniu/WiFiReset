@@ -2,7 +2,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleDisplayName</key>
-    <string>车机Wi-Fi重置</string>
+    <string>WiFiReset</string>
+    <key>CFBundleName</key>
+    <string>WiFiReset</string>
     <key>CFBundleIdentifier</key>
     <string>com.yourname.carhotspot</string>
     <key>CFBundleVersion</key>

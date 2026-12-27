@@ -13,7 +13,8 @@ targets:
     info:
       path: Sources/Info.plist
       properties:
-        CFBundleDisplayName: 车机Wi-Fi重置
+        CFBundleDisplayName: WiFiReset
+        CFBundleName: WiFiReset
         LSRequiresIPhoneOS: true
         UIBackgroundModes:
           - audio
