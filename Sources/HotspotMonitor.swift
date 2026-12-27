@@ -20,7 +20,7 @@ struct DiscoveredDevice: Identifiable, Hashable {
 ///     车机出现/消失时由系统唤醒 App（真正的事件驱动，几乎不耗电）。
 ///     注意：iOS 后台扫描不允许 withServices: nil，所以必须先在前台扫描并绑定。
 ///
-/// 车机蓝牙连接时只执行一次自建快捷指令：关闭 Wi-Fi -> 等待 3 秒 -> 打开 Wi-Fi。
+/// 车机蓝牙连接时只执行一次自建快捷指令：关闭 Wi-Fi -> 等待 2 秒 -> 打开 Wi-Fi。
 /// 断开蓝牙不做任何操作。iOS 不允许第三方 App 直接开关 Wi-Fi，所以 Wi-Fi 的关闭、
 /// 等待和打开由「快捷指令」App 里的「设定 Wi-Fi」+「等待」动作完成，本 App 只负责
 /// 监听车机蓝牙状态并用 shortcuts:// URL 触发该快捷指令。
@@ -308,7 +308,7 @@ final class HotspotMonitor: NSObject, ObservableObject {
         appliedConnected = connected
         if connected {
             runShortcut(named: wifiResetShortcutName)
-            lastAction = "车机已连 -> 重置 Wi-Fi（关 3 秒再开）"
+            lastAction = "车机已连 -> 重置 Wi-Fi（关 2 秒再开）"
         } else {
             // 按要求：断开蓝牙不做任何操作，只更新状态，等待下一次连接事件。
             lastAction = "车机已断（不操作）"

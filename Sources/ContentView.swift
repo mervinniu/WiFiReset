@@ -86,7 +86,7 @@ struct ContentView: View {
 
                 Section(header: Text("Wi-Fi 重置快捷指令")) {
                     TextField("快捷指令名称", text: $monitor.wifiResetShortcutName)
-                    Text("在「快捷指令」App 自建一条，名称与上面一致，动作依次为：\n1. 设定 Wi-Fi：关闭\n2. 等待：3 秒\n3. 设定 Wi-Fi：打开")
+                    Text("在「快捷指令」App 自建一条，名称与上面一致，动作依次为：\n1. 设定 Wi-Fi：关闭\n2. 等待：2 秒\n3. 设定 Wi-Fi：打开")
                         .font(.caption).foregroundColor(.secondary)
                     Button("测试执行") { monitor.testRun() }
                 }
