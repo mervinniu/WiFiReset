@@ -93,6 +93,7 @@ App 内「Wi-Fi 重置快捷指令」保持默认 `车机WiFi重置` 即可。
 - Home Screen 显示名：`WiFiReset`
 - `CFBundleName`：`WiFiReset`
 - `CFBundleDisplayName`：`WiFiReset`
+- App 内导航标题：`WiFiReset`
 - 可执行文件仍叫 `CarHotspot`（内部名称，不影响桌面显示）
 
 ## 安装后如果“iPhone 存储空间”看不到 App

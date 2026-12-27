@@ -90,7 +90,7 @@ struct ContentView: View {
                         .font(.caption).foregroundColor(.secondary)
                 }
             }
-            .navigationTitle("车机 Wi-Fi 重置")
+            .navigationTitle("WiFiReset")
         }
     }
 }
