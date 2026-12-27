@@ -1,0 +1,53 @@
+name: CarHotspot
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  CarHotspot:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 车机Wi-Fi重置
+        LSRequiresIPhoneOS: true
+        UIBackgroundModes:
+          - audio
+          - bluetooth-central
+        NSBluetoothAlwaysUsageDescription: 用于检测车机蓝牙连接状态，以自动开关个人热点
+        NSBluetoothPeripheralUsageDescription: 用于检测车机蓝牙连接状态，以自动开关个人热点
+        CFBundleIcons:
+          CFBundlePrimaryIcon:
+            CFBundleIconFiles:
+              - AppIcon60x60
+              - AppIcon40x40
+              - AppIcon29x29
+              - AppIcon20x20
+        CFBundleIconFiles:
+          - AppIcon60x60
+          - AppIcon40x40
+          - AppIcon29x29
+          - AppIcon20x20
+    entitlements:
+      path: Sources/CarHotspot.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.carhotspot
+        CODE_SIGN_ENTITLEMENTS: Sources/CarHotspot.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ARCHS: arm64
+schemes:
+  CarHotspot:
+    build:
+      targets:
+        CarHotspot: all
+    run:
+      config: Release
+    archive:
+      config: Release
